@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:mind_ease_app/views/navbar/home/chatbot.dart';
+import 'package:mind_ease_app/controller/stats_controller.dart';
+
 import 'package:mind_ease_app/views/navbar/home/profile_page.dart';
 import 'package:mind_ease_app/views/navbar/home/quizz.dart';
+import 'package:mind_ease_app/views/navbar/stats.dart';
 import '../journal.dart';
 import 'package:mind_ease_app/views/navbar/meditation.dart';
-import 'package:mind_ease_app/views/navbar/mood_detection.dart';
+import 'package:mind_ease_app/views/navbar/ai_therapist.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -16,13 +18,22 @@ class _HomePageState extends State<HomePage> {
   int _selectedIndex = 0;
   final ScrollController _scrollController = ScrollController();
   final GlobalKey _featuresKey = GlobalKey();
+  final StatsController controller = StatsController(name: "User", quizScore: 0);
 
-  final List<Widget> _pages = [
-    const SizedBox.shrink(),
-    const JournalPage(),
-    const MeditationPage(),
-    const MoodDetectionPage(),
-  ];
+
+  late final List<Widget> _pages;
+
+  @override
+  void initState() {
+    super.initState();
+    _pages = [
+      const SizedBox.shrink(),
+      JournalPage(controller: controller),
+      const MeditationPage(),
+      const ChatbotPage(),
+      const StatsPage(userName: 'widget.userName', quizScore: 82,),
+    ];
+  }
 
   void _onItemTapped(int index) {
     setState(() {
@@ -50,7 +61,7 @@ class _HomePageState extends State<HomePage> {
             Text(
               "Ease",
               style: TextStyle(
-                color: Color.fromARGB(255, 68, 173, 162),
+                color: Color.fromARGB(255, 33, 150, 84),
                 fontWeight: FontWeight.bold,
                 fontSize: 22,
               ),
@@ -67,7 +78,7 @@ class _HomePageState extends State<HomePage> {
               },
               borderRadius: BorderRadius.circular(25),
               child: const CircleAvatar(
-                backgroundColor: Color.fromARGB(255, 68, 173, 162),
+                backgroundColor: Color.fromARGB(255, 33, 150, 84),
                 child: Icon(Icons.person, color: Colors.white),
               ),
             ),
@@ -100,7 +111,7 @@ class _HomePageState extends State<HomePage> {
                           style: TextStyle(
                             fontSize: 22,
                             fontWeight: FontWeight.w600,
-                            color: Color.fromARGB(255, 68, 173, 162),
+                            color: Color.fromARGB(255, 33, 150, 84),
                             height: 1.5,
                           ),
                         ),
@@ -130,7 +141,7 @@ class _HomePageState extends State<HomePage> {
                             );
                           },
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color.fromARGB(255, 68, 173, 162),
+                            backgroundColor: const Color.fromARGB(255, 33, 150, 84),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(10),
                             ),
@@ -165,7 +176,7 @@ class _HomePageState extends State<HomePage> {
                           style: TextStyle(
                             fontSize: 22,
                             fontWeight: FontWeight.w600,
-                            color: Color.fromARGB(255, 68, 173, 162),
+                            color: Color.fromARGB(255, 33, 150, 84),
                           ),
                         ),
                         Text(
@@ -198,26 +209,32 @@ class _HomePageState extends State<HomePage> {
                               "Calm your mind with guided sessions designed to reduce stress and increase focus.",
                           onTap: () {
                             Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (context) =>
-                                        const MeditationPage()));
+  context,
+  MaterialPageRoute(
+    builder: (_) => MeditationPage(),
+  ),
+);
+
                           },
                         ),
                         FeatureCard(
-                          iconPath: 'assets/icons/daily_journaling.png',
+                          iconPath: 'assets/icons/daily_journal.png',
                           title: "Daily Journal",
                           description:
                               "Reflect on your thoughts and track your emotional growth through daily entries",
                           onTap: () {
                             Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (context) => const JournalPage()));
+  context,
+  MaterialPageRoute(
+    builder: (_) => JournalPage(controller: controller),
+  ),
+);
+
+
                           },
                         ),
                         FeatureCard(
-                          iconPath: 'assets/icons/mood_tracking.png',
+                          iconPath: 'assets/icons/mood_prediction.png',
                           title: "Mood Detection",
                           description:
                               "AI-powered mood tracking helps you identify emotional patterns and triggers.",
@@ -226,11 +243,11 @@ class _HomePageState extends State<HomePage> {
                                 context,
                                 MaterialPageRoute(
                                     builder: (context) =>
-                                        const MoodDetectionPage()));
+                                        const ChatbotPage()));
                           },
                         ),
                         FeatureCard(
-                          iconPath: 'assets/icons/supportive_communication.png',
+                          iconPath: 'assets/icons/community_space.png',
                           title: "Community Space",
                           description:
                               "Connect with others, share your experiences, and grow together.",
@@ -249,7 +266,7 @@ class _HomePageState extends State<HomePage> {
                           },
                         ),
                         FeatureCard(
-                          iconPath: 'assets/icons/guided_meditation.png',
+                          iconPath: 'assets/icons/mental_wellness_check.png',
                           title: "Mental Wellness Check",
                           description:
                               "A short assessment that suggests whether you're doing fine, need extra self-care, or may benefit from talking to someone.",
@@ -286,14 +303,14 @@ class _HomePageState extends State<HomePage> {
                                 ],
                               ),
                             ),
-                            const SizedBox(width: 20),
+                            const SizedBox(width: 10),
                             Expanded(
                               flex: 1,
                               child: ClipRRect(
                                 borderRadius: BorderRadius.circular(15),
                                 child: Image(
                                     image:
-                                        AssetImage('assets/homepage2.jpg')),
+                                        AssetImage('assets/images/homepage2.jpg')),
                               ),
                             ),
                           ],
@@ -307,7 +324,7 @@ class _HomePageState extends State<HomePage> {
                                 borderRadius: BorderRadius.circular(15),
                                 child: Image(
                                     image:
-                                        AssetImage('assets/homepage1.jpg')),
+                                        AssetImage('assets/images/homepage1.jpg')),
                               ),
                             ),
                             const SizedBox(width: 20),
@@ -339,16 +356,16 @@ class _HomePageState extends State<HomePage> {
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
         backgroundColor: const Color.fromARGB(255, 237, 228, 198),
-        selectedItemColor: const Color.fromARGB(255, 68, 173, 162),
+        selectedItemColor: const Color.fromARGB(255, 33, 150, 84),
         unselectedItemColor: Colors.black54,
         currentIndex: _selectedIndex,
         onTap: _onItemTapped,
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
           BottomNavigationBarItem(icon: Icon(Icons.book), label: 'Journal'),
-          BottomNavigationBarItem(
-              icon: Icon(Icons.self_improvement), label: 'Meditation'),
-          BottomNavigationBarItem(icon: Icon(Icons.mood), label: 'Mood Detection'),
+          BottomNavigationBarItem(icon: Icon(Icons.self_improvement), label: 'Meditation'),
+          BottomNavigationBarItem(icon: Icon(Icons.smart_toy), label: 'AI Therapist'),
+          BottomNavigationBarItem(icon: Icon(Icons.insert_chart), label: 'Stats'),
         ],
       ),
     );
@@ -374,9 +391,15 @@ class FeatureCard extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Card(
-        color: const Color.fromARGB(255, 252, 250, 241),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-        elevation: 4,
+        color: const Color.fromARGB(255, 253, 247, 231),
+        shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(15),
+        side: const BorderSide(
+          color: Color.fromARGB(255, 31, 58, 95), 
+          width: 1, 
+        ),
+      ),
+        
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
           child: Column(

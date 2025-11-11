@@ -35,6 +35,10 @@ dependencies:
   flutter_form_builder: ^10.2.0
   form_builder_validators: ^11.2.0
   url_launcher: ^6.3.1
+  fl_chart: ^0.70.0
+  google_fonts: ^6.2.1
+  font_awesome_flutter: ^10.4.0
+  percent_indicator: ^4.2.3
   flutter:
     sdk: flutter
     
@@ -73,13 +77,18 @@ flutter:
     - assets/images/homepage2.jpg
     - assets/images/doctor.jpeg
     - assets/images/cloud.jpeg
-    - assets/icons/google.png
+    - assets/images/m1.png
+    - assets/images/m2.png
+    - assets/images/m3.png
+    - assets/images/m4.png
+    - assets/images/m5.png
+    - assets/images/m6.png
     - assets/icons/guided_meditation.png
-    - assets/icons/daily_journaling.png
-    - assets/icons/mood_tracking.png
-    - assets/icons/private_network.png
-    - assets/icons/supportive_communication.png
-    - assets/icons/relaxation_sound.png
+    - assets/icons/daily_journal.png
+    - assets/icons/mood_prediction.png
+    - assets/icons/mental_wellness_check.png
+    - assets/icons/community_space.png
+    - assets/icons/ai_companion.png
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see

@@ -4,8 +4,7 @@ import 'package:http/http.dart' as http;
 class JournalService {
   final String baseUrl = 'https://mindease-backend-cyvy.onrender.com';
 
-  // POST journal entry
-  Future<http.Response> submitJournal(String token, String text, String mood) {
+  Future<http.Response> submitJournal(String token, String text) {
     final url = Uri.parse('$baseUrl/journal');
     return http.post(
       url,
@@ -13,14 +12,10 @@ class JournalService {
         'Content-Type': 'application/json',
         'Authorization': 'Bearer $token',
       },
-      body: jsonEncode({
-        'text': text,
-        'mood': mood,
-      }),
+      body: jsonEncode({'text': text}),
     );
   }
 
-  // GET all journal entries
   Future<http.Response> fetchJournals(String token) {
     final url = Uri.parse('$baseUrl/getjournal');
     return http.get(

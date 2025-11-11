@@ -3,7 +3,6 @@ class QuizQuestion {
   final String questionText;
   final List<String> options;
   
-
   QuizQuestion({
     required this.id,
     required this.questionText,
@@ -17,8 +16,6 @@ class QuizQuestion {
       options: json['options'] != null
           ? List<String>.from(json['options'])
           : <String>[],
-
-      
     );
   }
 }

@@ -11,12 +11,9 @@ class ChatbotService {
         headers: {'Content-Type': 'application/json'},
         body: jsonEncode({
           'session_id': sessionId,
-          'query': userMessage, // matches FastAPI model
+          'query': userMessage, 
         }),
       );
-
-      print('Response status: ${response.statusCode}');
-      print('Response body: ${response.body}');
 
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);

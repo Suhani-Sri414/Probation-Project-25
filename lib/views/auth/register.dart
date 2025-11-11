@@ -22,7 +22,7 @@ class _MyRegisterState extends State<MyRegister> {
     return Container(
       decoration: const BoxDecoration(
         image: DecorationImage(
-          image: AssetImage('assets/signupandloginbg.png'),
+          image: AssetImage('assets/images/signupandloginbg.png'),
           fit: BoxFit.cover,
         ),
       ),
@@ -47,7 +47,7 @@ class _MyRegisterState extends State<MyRegister> {
               child: const Text(
                 'Ease',
                 style: TextStyle(
-                  color: Color.fromARGB(255, 68, 173, 162),
+                  color: Color.fromARGB(255, 33, 150, 84),
                   fontSize: 33,
                   fontWeight: FontWeight.bold,
                 ),
@@ -197,7 +197,7 @@ class _MyRegisterState extends State<MyRegister> {
                       }
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color.fromARGB(255, 68, 173, 162),
+                      backgroundColor: const Color.fromARGB(255, 33, 150, 84),
                       padding: const EdgeInsets.symmetric(
                         horizontal: 130,
                         vertical: 13,
@@ -214,29 +214,7 @@ class _MyRegisterState extends State<MyRegister> {
 
                   const SizedBox(height: 15),
 
-                  // GOOGLE BUTTON (UI only)
-                  ElevatedButton.icon(
-                    onPressed: () {
-                      
-                    },
-                    icon: Image.asset('assets/icons/google.png', height: 24),
-                    label: const Text(
-                      'Sign up with Google',
-                      style: TextStyle(color: Colors.black, fontSize: 16),
-                    ),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 85,
-                        vertical: 12,
-                      ),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                    ),
-                  ),
-
-                  const SizedBox(height: 10),
+                  
 
                   // LOGIN LINK
                   Row(
@@ -248,7 +226,7 @@ class _MyRegisterState extends State<MyRegister> {
                         child: const Text(
                           "Login here",
                           style: TextStyle(
-                            color: Color.fromARGB(255, 68, 173, 162),
+                            color: Color.fromARGB(255, 33, 150, 84),
                             fontWeight: FontWeight.bold,
                           ),
                         ),
